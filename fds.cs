@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class 흔들기 : MonoBehaviour
 {
+    private static 흔들기 instance;
+    public static 흔들기 Instance => instance;
     private float shakeTime;
     private float shakeIntensity;
 
@@ -35,6 +37,21 @@ public class 흔들기 : MonoBehaviour
     {
         Vector3 startPosition = transform.position;
         
-        
+        while(shakeTime > 0.0f)
+        {
+            //특정 축만 변경하려 한다면 아래의 것
+            //float x= Random.Range(-1f,1f);
+            //float y = Random.Range(-1f,1f);
+            //float z = Random.Range(-1f,1f);
+            //transform.position = startPosition + new Vector3(x,y,z) * shakeIntensity;
+
+            //초기 위치로 부터 구 범위(size 1) * shakeIntensity의 범위 안에서 카메라 위치 변동
+            transform.position = startPosition + Random.insideUnitSphere  * shakeIntensity;
+
+            shakeTime-=Time.deltaTime;
+            yield return null;
+
+        }
+        transform.position = startPosition;
     }
 }
